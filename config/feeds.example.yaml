@@ -1,0 +1,33 @@
+# Feed list. Copy to config/feeds.yaml to customize.
+# Tier decides the score bonus: primary (regulators, central banks, company IR) > trade (media) > aggregator.
+# Each feed: name + url (RSS 2.0 or Atom), or name + query (Google News search RSS).
+
+primary:
+  - name: SEC Press Releases
+    url: https://www.sec.gov/news/pressreleases.rss
+  - name: Federal Reserve Press
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+  - name: ECB Press
+    url: https://www.ecb.europa.eu/rss/press.html
+  - name: BIS Central Bank Speeches
+    url: https://www.bis.org/doclist/cbspeeches.rss
+
+trade:
+  - name: CoinDesk
+    url: https://www.coindesk.com/arc/outboundfeeds/rss
+  - name: Ledger Insights
+    url: https://www.ledgerinsights.com/feed/
+  - name: Biometric Update (Digital ID)
+    url: https://www.biometricupdate.com/tag/digital-identity/feed
+
+# Google News queries cover thousands of outlets. assume_core: the query already
+# restricts the topic, so titles need not hit a core keyword.
+aggregator:
+  - name: GN Tokenization
+    query: 'tokenization OR tokenized (bank OR fund OR bond)'
+    lang: en
+    assume_core: true
+  - name: GN Agent payments
+    query: '"agentic payments" OR x402 OR "Agent Payments Protocol"'
+    lang: en
+    assume_core: true

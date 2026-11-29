@@ -1,0 +1,100 @@
+# Agent registry: the single source for agent identity.
+# Every signature line, every identity card link and the bot's self-introduction come from here.
+# Rename agents, change emoji or verbs here only; AGENTS.md must keep one anchor per id/alias
+# (tests/test_sign.py checks that).
+
+owner: Your Name   # the human who reviews; shown nowhere automatically
+# Where the public identity cards live. Point this at YOUR fork.
+card_base: https://github.com/YOUR-GITHUB-USER/agent-newsroom/blob/main/AGENTS.md
+
+signature:
+  # Placeholders: {emoji} {id} {name} {verb} {sources} ("3 sources") {n} (3) {reviewer} {card} {owner}
+  template: "— {emoji} {id} · {verb} from {sources} · reviewer: {reviewer} · {card}"
+  # 繁體中文範例 / Traditional Chinese example:
+  # template: "— {emoji} {id} {verb}（{n} 個來源）· 審稿：{reviewer} · {card}"
+
+agents:
+  - id: news-agent
+    emoji: "📰"
+    name: News agent
+    verb: compiled
+    default_reviewer: auto
+    role: Fetches the configured feeds daily, scores them against your topics, writes a headline and a short summary for the top stories.
+    inputs: config/feeds*.yaml, config/taxonomy*.yaml
+    outputs: out/news.json, out/digest-YYYY-MM-DD.md
+    model: Claude (scheduled CI job)
+    permissions: Reads public feeds; writes only the output folder; never posts.
+    review: Site output is auto-published; anything going to social media goes through a human.
+
+  - id: report-writer
+    emoji: "🗞️"
+    name: Report writer
+    verb: drafted
+    default_reviewer: pending
+    role: Drafts a daily or weekly report that cites the signed stories.
+    inputs: out/news.json
+    outputs: report drafts
+    model: Claude API
+    permissions: Writes only the drafts folder; never posts.
+    review: A human finalizes before publishing.
+
+  - id: post-writer
+    emoji: "✍️"
+    name: Post writer
+    verb: drafted
+    default_reviewer: pending
+    role: Turns the top story into a social post draft in your voice.
+    inputs: signed stories
+    outputs: drafts/social/*.md with status needs_review
+    model: Claude
+    permissions: Writes drafts only; no login, no posting.
+    review: A human approves (python -m newsroom approve) and posts by hand.
+
+  - id: assistant-bot
+    aliases: [zuezue_bot]   # the original deployment's name; kept so old links resolve
+    emoji: "🤖"
+    name: Telegram assistant
+    verb: replied
+    default_reviewer: owner
+    role: A long-running Claude Code session on your own computer, reachable over Telegram; takes tasks, reads mail, sends reminders and morning/evening briefs, dispatches the read-only agents below.
+    inputs: your Telegram messages, mailbox (read-only), your task list
+    outputs: Telegram replies, reminders, task-list rows
+    model: Claude Code
+    permissions: Reads freely, asks before writes; red lines block sending mail, posting, payments and reading secrets.
+    review: You are the recipient.
+
+  - id: mail-agent
+    emoji: "📬"
+    name: Mail agent
+    verb: summarized
+    default_reviewer: owner
+    role: Reads mail and lists what needs your reply or action, with reply drafts.
+    inputs: mailbox (read-only)
+    outputs: to-do rows, reply drafts
+    model: Claude
+    permissions: Read-only; never sends, replies or deletes.
+    review: You send replies yourself.
+
+  - id: linkedin-agent
+    emoji: "🔎"
+    name: LinkedIn reader
+    verb: summarized
+    default_reviewer: owner
+    role: Reads your feed and messages and picks the few worth answering.
+    inputs: LinkedIn (read-only)
+    outputs: summary, reply drafts
+    model: Claude
+    permissions: Read-only; no likes, comments or posts.
+    review: You reply yourself.
+
+  - id: site-agent
+    emoji: "🌐"
+    name: Site agent
+    verb: reviewed
+    default_reviewer: owner
+    role: Reads your personal site and lists stale or improvable content.
+    inputs: your website
+    outputs: change suggestions
+    model: Claude
+    permissions: Read-only; site edits need your approval.
+    review: You decide what changes.

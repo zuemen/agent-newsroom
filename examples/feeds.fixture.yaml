@@ -1,0 +1,10 @@
+# Offline fixture feeds for `python -m newsroom run --dry-run` and the tests.
+# Paths are relative to the repo root. All outlets and stories are fictional.
+primary:
+  - name: Example Regulator
+    url: examples/feeds/regulator.atom.xml
+trade:
+  - name: Example Wire
+    url: examples/feeds/wire.rss.xml
+  - name: Example Daily
+    url: examples/feeds/daily.rss.xml

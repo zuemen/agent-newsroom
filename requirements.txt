@@ -1,0 +1,4 @@
+# The pipeline, the dry run and all tests need only the Python standard library (3.9+).
+# Optional:
+anthropic           # the Claude writer; use a current release (server-side refusal fallbacks need a 2026 SDK)
+pyyaml>=6           # full YAML; without it a built-in subset parser reads config/

@@ -1,0 +1,124 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebSearch",
+      "WebFetch",
+      "Bash(git pull)",
+      "Bash(git pull *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch)",
+      "Bash(git rebase --continue)",
+      "Bash(git rebase --abort)",
+      "Bash(git branch --show-current)",
+      "Bash(python3 -m newsroom run --dry-run)",
+      "Bash(python3 -m newsroom agents)",
+      "Bash(python3 bot/remind.py add *)",
+      "Bash(python3 bot/remind.py list)",
+      "Bash(python3 bot/remind.py list *)",
+      "Bash(python3 bot/remind.py brief)",
+      "Bash(python3 bot/remind.py done *)",
+      "Bash(python3 bot/remind.py cancel *)",
+      "Bash(ls *)",
+      "Bash(wc *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Bash(sort *)",
+      "Bash(cut *)",
+      "Bash(jq *)",
+      "Bash(date)",
+      "Bash(date *)",
+      "mcp__plugin_telegram_telegram__reply",
+      "mcp__plugin_telegram_telegram__react",
+      "mcp__plugin_telegram_telegram__edit_message",
+      "mcp__plugin_telegram_telegram__download_attachment",
+      "mcp__claude_ai_Gmail__search_threads",
+      "mcp__claude_ai_Gmail__get_thread",
+      "mcp__claude_ai_Gmail__get_message",
+      "mcp__claude_ai_Gmail__list_labels",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "mcp__claude-in-chrome__tabs_close_mcp",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__find"
+    ],
+    "ask": [
+      "Edit(.github/**)",
+      "Write(.github/**)",
+      "Edit(newsroom/**)",
+      "Write(newsroom/**)",
+      "Edit(config/**)",
+      "Write(config/**)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git commit --amend*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(gh *)",
+      "Bash(wget *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.claude/channels/**/.env)",
+      "Edit(~/.claude/channels/**)",
+      "Write(~/.claude/channels/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(bot/**)",
+      "Write(bot/**)",
+      "Edit(config/agents.yaml)",
+      "Write(config/agents.yaml)",
+      "mcp__claude_ai_Gmail__send_message",
+      "mcp__claude_ai_Gmail__reply",
+      "mcp__claude_ai_Gmail__forward",
+      "mcp__claude_ai_Gmail__create_draft",
+      "mcp__claude_ai_Gmail__trash_thread",
+      "mcp__claude_ai_Gmail__trash_message",
+      "mcp__claude_ai_Gmail__download_gmail_attachment",
+      "mcp__claude-in-chrome__form_input",
+      "mcp__claude-in-chrome__file_upload",
+      "mcp__claude-in-chrome__upload_image"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Edit|Write|MultiEdit|NotebookEdit|WebFetch|WebSearch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENT_ROLE=bot AGENT_WORKSPACE=\"__REPO__\" OWNER_EMAILS=\"\" /usr/bin/python3 -I -S \"__REPO__/bot/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENT_WORKSPACE=\"__REPO__\" python3 \"__REPO__/bot/remind.py\" brief",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

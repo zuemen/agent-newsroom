@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fictional trade-media feed used for offline tests. -->
+<rss version="2.0">
+  <channel>
+    <title>Example Wire</title>
+    <link>https://wire.example.com</link>
+    <description>Fictional fintech news</description>
+    <item>
+      <title>Example Bank settles first tokenized bond on a public blockchain</title>
+      <link>https://wire.example.com/2026/11/28/example-bank-tokenized-bond?utm_source=rss</link>
+      <pubDate>Sat, 28 Nov 2026 07:30:00 GMT</pubDate>
+      <description><![CDATA[<p>Example Bank said it settled a 250 million euro tokenized bond with delivery-versus-payment on a public blockchain, using a deposit token for the cash leg. Settlement took 4 minutes instead of 2 days.</p><p>The post Example Bank settles first tokenized bond appeared first on Example Wire.</p>]]></description>
+    </item>
+    <item>
+      <title>Wallet startup adds verifiable credentials for KYC checks</title>
+      <link>https://wire.example.com/2026/11/27/wallet-verifiable-credentials</link>
+      <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
+      <description>A wallet startup now lets users present W3C verifiable credentials to pass KYC checks at 3 partner exchanges, without sharing a copy of their passport.</description>
+    </item>
+    <item>
+      <title>Token X price prediction: will it hit $1 this week?</title>
+      <link>https://wire.example.com/2026/11/28/token-x-price-prediction</link>
+      <pubDate>Sat, 28 Nov 2026 06:00:00 GMT</pubDate>
+      <description>Our analysts look at the airdrop and the price prediction for Token X on the blockchain.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# local runs (the CI workflow commits out/ and drafts/ in YOUR fork; remove these two lines there if you want them tracked locally)
+out/dry-run/
+
+# personal bot copies: made from the .example files, never committed
+bot/settings.json
+bot/rules.txt
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store

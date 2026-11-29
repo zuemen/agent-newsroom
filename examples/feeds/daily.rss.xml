@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fictional second outlet: one story duplicates Example Wire (merged by title similarity). -->
+<rss version="2.0">
+  <channel>
+    <title>Example Daily</title>
+    <link>https://daily.example.net</link>
+    <description>Fictional daily news</description>
+    <item>
+      <title>Example Bank settles first tokenized bond on public blockchain in 4 minutes</title>
+      <link>https://daily.example.net/markets/example-bank-tokenized-bond</link>
+      <pubDate>Sat, 28 Nov 2026 08:10:00 GMT</pubDate>
+      <description>Example Bank completed settlement of a tokenized bond worth 250 million euros in 4 minutes.</description>
+    </item>
+    <item>
+      <title>AI agent pays for API calls with x402 in pilot</title>
+      <link>https://daily.example.net/tech/ai-agent-x402-pilot</link>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <description>In a pilot, an AI agent paid for 1,200 API calls using the x402 agentic payments standard, settling in a stablecoin.</description>
+    </item>
+    <item>
+      <title>City marathon draws record crowd</title>
+      <link>https://daily.example.net/sports/marathon</link>
+      <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
+      <description>Thousands of runners took part in the city marathon.</description>
+    </item>
+  </channel>
+</rss>

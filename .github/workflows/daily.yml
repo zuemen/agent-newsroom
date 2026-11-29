@@ -1,0 +1,42 @@
+# Daily newsroom run. Needs one repository secret: ANTHROPIC_API_KEY.
+# Without it the run skips the write step and the job stays green.
+# What it does: tests -> fetch, score, write, sign -> commit out/ (site feed) and drafts/ (social drafts waiting for review).
+# It never posts to social media; a human approves drafts (python -m newsroom approve) and posts by hand.
+name: Daily newsroom
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 22:00 UTC; GitHub schedules often run late, so leave slack
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # to commit out/ and drafts/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Test
+        run: python -m unittest -q
+      - name: Run the newsroom
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: timeout 900 python -m newsroom run | tee newsroom.log
+      - name: Commit outputs
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "newsroom: daily run (signed by news-agent)"
+          file_pattern: "out/*.json out/*.md drafts/**"

@@ -1,0 +1,30 @@
+# Main settings. Copy to config/newsroom.yaml to customize; this .example file is the fallback.
+name: My Agent Newsroom
+timezone_offset_hours: 0      # digest date uses this offset from UTC (e.g. 8 for UTC+8)
+lookback_hours: 36            # only entries newer than this
+min_score: 3                  # threshold from taxonomy scoring
+top: 10                       # stories per run
+keep: 200                     # stories kept in out/news.json
+output_dir: out
+drafts_dir: drafts
+
+# Voice: how the writer agent sounds. The validator enforces the lengths.
+voice:
+  language: en                # e.g. "zh-Hant" for Traditional Chinese
+  audience: "busy professionals who follow fintech, digital identity and AI agents"
+  tone: "plain, factual, no hype"
+  headline_max: 100
+  summary_min: 30
+  summary_max: 320
+  points_max: 4
+
+writer:
+  model: claude-sonnet-5-5
+  effort: low                 # low | medium | high
+  fallbacks: default          # server-side refusal fallback; set to "" to turn off
+  max_attempts: 3             # retries with the validator's notes
+  max_calls: 30               # hard cap of API calls per run (cost guard)
+
+social:
+  enabled: true
+  per_run: 1                  # top N stories get a social draft (needs human approval)

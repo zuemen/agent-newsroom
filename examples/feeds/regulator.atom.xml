@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fictional regulator feed used for offline tests. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Regulator — Press</title>
+  <id>https://regulator.example.org/press</id>
+  <updated>2026-11-28T09:00:00Z</updated>
+  <entry>
+    <title>Regulator publishes final rules for stablecoin issuer licensing</title>
+    <link rel="alternate" href="https://regulator.example.org/press/2026-11-28-stablecoin-licensing"/>
+    <id>https://regulator.example.org/press/2026-11-28-stablecoin-licensing</id>
+    <updated>2026-11-28T09:00:00Z</updated>
+    <summary>The Example Regulator today published final rules that require stablecoin issuers to hold a license and keep reserves of at least 100% in cash and short-term government bonds. The rules take effect on 1 July 2027.</summary>
+  </entry>
+  <entry>
+    <title>Regulator announces office holiday schedule</title>
+    <link rel="alternate" href="https://regulator.example.org/press/2026-11-27-holidays"/>
+    <id>https://regulator.example.org/press/2026-11-27-holidays</id>
+    <updated>2026-11-27T08:00:00Z</updated>
+    <summary>Offices will be closed on public holidays in December.</summary>
+  </entry>
+</feed>

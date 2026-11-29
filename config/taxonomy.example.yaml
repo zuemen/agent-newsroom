@@ -1,0 +1,54 @@
+# Topics and scoring rules. Copy to config/taxonomy.yaml to customize.
+# Keyword rules (see newsroom/scoring.py matches()):
+#   ALL-CAPS acronyms are case-sensitive (SEC != "sec"), a trailing * is a stem (tokeniz* hits tokenized),
+#   CJK keywords are substring matches and Simplified/Traditional insensitive.
+
+topics: [Tokenization, Stablecoins, Digital identity, AI agents, Regulation]
+
+# Organizations you follow closely; stories get a `watch` tag.
+watchlist:
+  - {id: example-bank, name: Example Bank, aliases: [Example Bank, ExampleBank]}
+  - {id: w3c-vc, name: W3C Verifiable Credentials, aliases: [verifiable credential*, W3C VC]}
+
+scoring:
+  cap: 20                    # keyword + combo points are capped before noise and tier
+  tier_bonus: {primary: 4, trade: 0, aggregator: -2}
+  core_miss_penalty: -8      # no core keyword at all
+  noise_penalty: -6          # per noise word
+  weights:
+    "tokeniz*": 2
+    "tokenis*": 2
+    RWA: 3
+    "stablecoin*": 2
+    "settle*": 2
+    CBDC: 2
+    "deposit token*": 3
+    "regulat*": 2
+    "licens*": 2
+    SEC: 2
+    BIS: 2
+    "verifiable credential*": 3
+    digital identity: 2
+    DID: 3
+    "agentic payment*": 3
+    x402: 3
+    AI agent: 2
+    Model Context Protocol: 2
+    代幣化: 2
+    穩定幣: 2
+    數位身分: 2
+  combos:                    # bonus when group a AND group b both hit
+    - {a: ["tokeniz*", 代幣化], b: ["settle*", CBDC, bond, fund], bonus: 4}
+    - {a: ["stablecoin*", 穩定幣], b: ["regulat*", "licens*", law], bonus: 3}
+    - {a: ["verifiable credential*", DID, digital identity], b: [KYC, AML, "regulat*"], bonus: 4}
+  core: ["tokeniz*", "tokenis*", RWA, "stablecoin*", CBDC, "deposit token*", blockchain, "digital asset*",
+         "verifiable credential*", digital identity, DID, "agentic payment*", x402, AI agent,
+         Model Context Protocol, 代幣化, 穩定幣, 區塊鏈, 數位身分]
+  generic: []                # words that only count when the title also has a core word
+  noise: [airdrop, giveaway, price prediction, price analysis, AMA, sponsored, 空投, 價格預測]
+  topic_map:                 # topic tag when any keyword hits
+    Tokenization: ["tokeniz*", "tokenis*", RWA, "deposit token*", 代幣化]
+    Stablecoins: ["stablecoin*", CBDC, 穩定幣]
+    Digital identity: ["verifiable credential*", digital identity, DID, 數位身分]
+    AI agents: ["agentic payment*", x402, AI agent, Model Context Protocol]
+    Regulation: ["regulat*", "licens*", SEC, BIS]
