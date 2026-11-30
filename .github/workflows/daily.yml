@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   run:
+    # The template repo itself stays clean: this only runs in copies made with "Use this template".
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
